@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yudha Music</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: white;
+    }
+    header {
+      background-color: #1db954;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .search {
+      padding: 20px;
+      text-align: center;
+    }
+    .search input {
+      width: 80%;
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      font-size: 16px;
+    }
+    .playlist {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+    .song {
+      background-color: #282828;
+      padding: 15px;
+      margin: 10px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+    }
+    .song h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .song audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>Yudha Music</header>  <div class="search">
+    <input type="text" id="searchBox" placeholder="Cari lagu..." onkeyup="searchSong()">
+  </div>  <div class="playlist" id="playlist">
+    <div class="song">
+      <h3>simples ela</h3>
+      <audio controls>
+        <source src="AhaTik_som original_613a6074-a2df-44a1-bc3a-e9c3fb0ed104.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar audio.
+      </audio>
+    </div>
+    <div class="song">
+      <h3>The Weeknd - Blinding Lights</h3>
+      <audio controls>
+        <source src="theweeknd-blindinglights.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar audio.
+      </audio>
+    </div>
+    <div class="song">
+      <h3>PARTYNEXTDOOR - Come and See Me</h3>
+      <audio controls>
+        <source src="partynextdoor-comeandseeme.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar audio.
+      </audio>
+    </div>
+  </div>  <script>
+    function searchSong() {
+      const input = document.getElementById('searchBox').value.toLowerCase();
+      const songs = document.querySelectorAll('.song');
+      songs.forEach(song => {
+        const title = song.querySelector('h3').textContent.toLowerCase();
+        song.style.display = title.includes(input) ? 'block' : 'none';
+      });
+    }
+  </script></body>
+</html>
